@@ -29,6 +29,8 @@ Optional:
         - max_concurrent_percentage (optional)
         - region_concurrency_type (optional)
         - region_order (optional)
+    - timeouts (block):
+        - update (optional)
 EOT
 
   type = map(object({
@@ -60,6 +62,9 @@ EOT
       max_concurrent_percentage    = optional(number)
       region_concurrency_type      = optional(string)
       region_order                 = optional(list(string))
+    }))
+    timeouts = optional(object({
+      update = optional(string)
     }))
   }))
   validation {
@@ -100,7 +105,7 @@ EOT
         v.operation_preferences == null || (v.operation_preferences.region_order == null || (alltrue([for x in v.operation_preferences.region_order : can(regex("^[0-9A-Za-z-]{1,128}$", x))])))
       )
     ])
-    error_message = ""
+    error_message = "must match ^[0-9A-Za-z-]{1,128}$"
   }
   # Note: 11 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

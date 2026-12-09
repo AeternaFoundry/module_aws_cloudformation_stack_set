@@ -42,5 +42,12 @@ resource "aws_cloudformation_stack_set" "cloudformation_stack_sets" {
       region_order                 = operation_preferences.value.region_order
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      update = timeouts.value.update
+    }
+  }
 }
 
